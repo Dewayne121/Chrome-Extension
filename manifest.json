@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "AI Autotyper Anywhere (Starter)",
+  "version": "0.1.0",
+  "description": "Type a trigger like ;;explain ... then press Tab to replace it with an AI-generated response (works in most text boxes).",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "AI Autotyper Anywhere (Starter)"
+  }
+}
